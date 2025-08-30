@@ -1,0 +1,81 @@
+# MIMIC-III ICU SQL Analysis (Demo Dataset)
+
+This project analyzes the **MIMIC-III demo ICU database** using SQL in DB Browser for SQLite. The goal was to extract and interpret insights about patient demographics, ICU outcomes, diagnoses, treatments, and clinical procedures.
+
+---
+
+## 🔍 Key Questions & Findings
+
+**Q1: What is the average/median age of patients admitted?**  
+- Mean: 70.2 years  
+- Median: 73 years  
+- Standard Deviation: 16.3  
+> Patients are predominantly older adults.  
+
+**Q2: What is the average/median age of death?**  
+- Mean: 70.3 years  
+- Median: 80 years  
+- Standard Deviation: 20.3  
+> Age of death is slightly higher; wide age range observed.  
+
+**Q3: What is the gender distribution?**  
+- Female: 55%  
+- Male: 45%  
+> Slightly more female admissions in this dataset.  
+
+**Q4: What is the average/median length of stay?**  
+- Mean: 9.3 days  
+- Median: 6.6 days  
+> Median more representative due to a few very long stays.  
+
+**Q5: What are the odds and probability of surviving the ICU?**  
+- **Admission-level survival**: ~68% (odds ~2.2)  
+- **Patient-level survival**: ~60% (odds ~1.5)  
+> Multiple admissions per patient influence survival metrics.  
+
+**Q6: What time of year sees the most admissions?**  
+- Slight peaks in May, August, October  
+> No strong seasonal trend (demo covers ~1 year).  
+
+**Q7: What are the most common diagnoses?**  
+- Top diagnoses: Congestive heart failure, pneumonia, sepsis  
+> Critical illness patterns align with ICU norms.  
+
+**Q8: What are the most common diagnoses for patients under 30?**  
+- Only 47 diagnosis entries, mostly unique  
+- Top: Acute posthemorrhagic anemia (count = 2)  
+> Young ICU admissions are rare and highly varied.  
+
+**Q9: What are the most common medications, and do they work?**  
+- Top drugs: Potassium chloride, NS, D5W, Furosemide, Insulin, Vancomycin  
+> Many drugs are supportive (electrolytes, fluids), but key therapeutics are also present (antibiotics, beta-blockers, anticoagulants).  
+> “Effectiveness” beyond scope due to lack of outcome linkage.  
+
+**Q10: What are the most common procedures performed?**  
+- Top: Venous catheterization, mechanical ventilation, nutritional support, transfusions  
+> Reflect core ICU practices for access, airway, and critical monitoring.  
+
+---
+
+## 🛠️ Tools Used
+
+- **DB Browser for SQLite**  
+- **SQL** (SQLite syntax)  
+- **MIMIC-III Demo Dataset**  
+  - [Available here](https://physionet.org/content/mimiciii-demo/1.4/)
+
+---
+
+## 📁 File Structure
+
+- `queries.sql` – All saved queries  
+- `mimiciii-demo.db` – SQLite database  
+- `README.md` – Project summary  
+
+---
+
+## 🧠 Assumptions & Notes
+
+- Patient ages capped at 90 per HIPAA (handled in queries)
+- All statistics based on ~100 patients in demo subset
+- Patients may appear more than once due to multiple admissions
